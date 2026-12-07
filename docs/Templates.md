@@ -29,7 +29,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/helo-email/helo-sdk-go"
+	"github.com/helo-email/helo-sdk-go/v2"
 )
 
 func main() {
@@ -69,7 +69,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/helo-email/helo-sdk-go"
+	"github.com/helo-email/helo-sdk-go/v2"
 )
 
 func main() {
@@ -111,7 +111,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/helo-email/helo-sdk-go"
+	"github.com/helo-email/helo-sdk-go/v2"
 )
 
 func main() {
@@ -152,7 +152,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/helo-email/helo-sdk-go"
+	"github.com/helo-email/helo-sdk-go/v2"
 )
 
 func main() {
@@ -186,7 +186,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/helo-email/helo-sdk-go"
+	"github.com/helo-email/helo-sdk-go/v2"
 )
 
 func main() {
@@ -229,7 +229,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/helo-email/helo-sdk-go"
+	"github.com/helo-email/helo-sdk-go/v2"
 )
 
 func main() {
@@ -261,7 +261,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/helo-email/helo-sdk-go"
+	"github.com/helo-email/helo-sdk-go/v2"
 )
 
 func main() {

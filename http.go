@@ -21,7 +21,7 @@ import (
 
 // moduleImportPath is this module's import path, used to find the SDK's own
 // version in the build info of whatever binary embeds it.
-const moduleImportPath = "github.com/helo-email/helo-sdk-go"
+const moduleImportPath = "github.com/helo-email/helo-sdk-go/v2"
 
 // userAgentProduct names the SDK in the User-Agent header.
 const userAgentProduct = "helo-sdk-go"

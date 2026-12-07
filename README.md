@@ -5,7 +5,7 @@ Helo Email API (https://helohq.com)
 ## Installation
 
 ```bash
-go get github.com/helo-email/helo-sdk-go
+go get github.com/helo-email/helo-sdk-go/v2
 ```
 
 ## Usage
@@ -19,7 +19,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/helo-email/helo-sdk-go"
+	"github.com/helo-email/helo-sdk-go/v2"
 )
 
 func main() {

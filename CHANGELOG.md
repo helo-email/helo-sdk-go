@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- The module path is now `github.com/helo-email/helo-sdk-go/v2`, as Go requires from v2 on: v2.0.0 was tagged under the old path, so `go get` couldn't install it. Install with `go get github.com/helo-email/helo-sdk-go/v2` and change imports to match.
+
 ## 2.0.0
 
 - **Breaking**: Activity list endpoints now take a `cursor` pagination parameter (replaces `after` parameter, which deprecated).
