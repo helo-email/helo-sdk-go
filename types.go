@@ -83,6 +83,7 @@ type ActivityMailAddress struct {
 
 // ActivityEvent is a generated schema type.
 type ActivityEvent struct {
+	EventID    string         `json:"eventId"`
 	MessageID  string         `json:"messageId"`
 	ChannelID  string         `json:"channelId"`
 	MailType   string         `json:"mailType"`
@@ -98,6 +99,7 @@ type ActivityEvent struct {
 
 // PaginatedEventsResponse is a generated schema type.
 type PaginatedEventsResponse struct {
+	Cursor     string          `json:"cursor,omitempty"`
 	After      int64           `json:"after,omitempty"`
 	TotalCount float64         `json:"totalCount"`
 	Results    []ActivityEvent `json:"results"`
@@ -105,6 +107,7 @@ type PaginatedEventsResponse struct {
 
 // PaginatedMessagesResponse is a generated schema type.
 type PaginatedMessagesResponse struct {
+	Cursor     string    `json:"cursor,omitempty"`
 	After      int64     `json:"after,omitempty"`
 	TotalCount float64   `json:"totalCount"`
 	Results    []Message `json:"results"`
@@ -895,6 +898,7 @@ type MessageDetailsResponseTracking struct {
 
 // MessageDetailsResponseEvent is an inline schema extracted from its parent type.
 type MessageDetailsResponseEvent struct {
+	EventID    string         `json:"eventId"`
 	EventType  EventType      `json:"eventType"`
 	Timestamp  time.Time      `json:"timestamp"`
 	Recipients []string       `json:"recipients"`

@@ -42,6 +42,7 @@ func (s *ActivityService) RetrieveMessage(ctx context.Context, id string) (*Mess
 type ActivityListEventsParams struct {
 	ChannelID  string      `json:"channelId,omitempty"`
 	MessageID  string      `json:"messageId,omitempty"`
+	Cursor     string      `json:"cursor,omitempty"`
 	After      int64       `json:"after,omitempty"`
 	StartDate  time.Time   `json:"startDate,omitempty"`
 	EndDate    time.Time   `json:"endDate,omitempty"`
@@ -65,6 +66,9 @@ func (p *ActivityListEventsParams) toQuery() map[string]any {
 	}
 	if p.MessageID != "" {
 		q["messageId"] = p.MessageID
+	}
+	if p.Cursor != "" {
+		q["cursor"] = p.Cursor
 	}
 	if p.After != 0 {
 		q["after"] = p.After
@@ -99,6 +103,7 @@ func (p *ActivityListEventsParams) toQuery() map[string]any {
 // ActivityListMessagesParams are the query parameters for ListMessages.
 type ActivityListMessagesParams struct {
 	ChannelID string        `json:"channelId,omitempty"`
+	Cursor    string        `json:"cursor,omitempty"`
 	After     int64         `json:"after,omitempty"`
 	StartDate time.Time     `json:"startDate,omitempty"`
 	EndDate   time.Time     `json:"endDate,omitempty"`
@@ -119,6 +124,9 @@ func (p *ActivityListMessagesParams) toQuery() map[string]any {
 	q := map[string]any{}
 	if p.ChannelID != "" {
 		q["channelId"] = p.ChannelID
+	}
+	if p.Cursor != "" {
+		q["cursor"] = p.Cursor
 	}
 	if p.After != 0 {
 		q["after"] = p.After

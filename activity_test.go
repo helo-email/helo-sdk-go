@@ -31,6 +31,7 @@ func TestActivity_ListEvents(t *testing.T) {
 	params := &ActivityListEventsParams{
 		ChannelID:  "550e8400-e29b-41d4-a716-446655440000",
 		MessageID:  "550e8400-e29b-41d4-a716-446655440000",
+		Cursor:     "example",
 		After:      10,
 		StartDate:  time.Now(),
 		EndDate:    time.Now(),
@@ -71,6 +72,7 @@ func TestActivity_ListMessages(t *testing.T) {
 
 	params := &ActivityListMessagesParams{
 		ChannelID: "550e8400-e29b-41d4-a716-446655440000",
+		Cursor:    "example",
 		After:     10,
 		StartDate: time.Now(),
 		EndDate:   time.Now(),
