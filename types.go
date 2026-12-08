@@ -4,12 +4,13 @@ import "time"
 
 // ChannelDetailsResponse is a generated schema type.
 type ChannelDetailsResponse struct {
-	ID           string           `json:"id,omitempty"`
-	Name         string           `json:"name,omitempty"`
-	DeliveryType DeliveryType     `json:"deliveryType,omitempty"`
-	CreatedAt    time.Time        `json:"createdAt,omitempty"`
-	UpdatedAt    time.Time        `json:"updatedAt,omitempty"`
-	Tracking     *ChannelTracking `json:"tracking,omitempty"`
+	ID              string           `json:"id,omitempty"`
+	Name            string           `json:"name,omitempty"`
+	DeliveryType    DeliveryType     `json:"deliveryType,omitempty"`
+	CreatedAt       time.Time        `json:"createdAt,omitempty"`
+	UpdatedAt       time.Time        `json:"updatedAt,omitempty"`
+	Tracking        *ChannelTracking `json:"tracking,omitempty"`
+	UnsubscribeMode UnsubscribeMode  `json:"unsubscribeMode,omitempty"`
 }
 
 // ChannelBasicResponse is a generated schema type.
@@ -28,9 +29,10 @@ type ChannelTracking struct {
 
 // CreateChannelRequest is a generated schema type.
 type CreateChannelRequest struct {
-	Name         string                 `json:"name"`
-	DeliveryType DeliveryType           `json:"deliveryType"`
-	Tracking     *CreateChannelTracking `json:"tracking,omitempty"`
+	Name            string                 `json:"name"`
+	DeliveryType    DeliveryType           `json:"deliveryType"`
+	Tracking        *CreateChannelTracking `json:"tracking,omitempty"`
+	UnsubscribeMode UnsubscribeMode        `json:"unsubscribeMode,omitempty"`
 }
 
 // CreateChannelTracking is a generated schema type.
@@ -64,9 +66,10 @@ type PaginationResultOfChannelBasicResponse struct {
 
 // UpdateChannelRequest is a generated schema type.
 type UpdateChannelRequest struct {
-	Name         string                 `json:"name,omitempty"`
-	DeliveryType DeliveryType           `json:"deliveryType,omitempty"`
-	Tracking     *UpdateChannelTracking `json:"tracking,omitempty"`
+	Name            string                 `json:"name,omitempty"`
+	DeliveryType    DeliveryType           `json:"deliveryType,omitempty"`
+	Tracking        *UpdateChannelTracking `json:"tracking,omitempty"`
+	UnsubscribeMode UnsubscribeMode        `json:"unsubscribeMode,omitempty"`
 }
 
 // UpdateChannelTracking is a generated schema type.

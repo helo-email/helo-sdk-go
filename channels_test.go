@@ -67,8 +67,9 @@ func TestChannels_Create(t *testing.T) {
 	client := NewHelo("test-token-123", WithBaseURL(server.URL))
 
 	params := &CreateChannelRequest{
-		Name:         "test-name",
-		DeliveryType: DeliveryTypeLive,
+		Name:            "test-name",
+		DeliveryType:    DeliveryTypeLive,
+		UnsubscribeMode: UnsubscribeModeHelo,
 	}
 	result, err := client.Channels.Create(context.Background(), params)
 	if err != nil {
@@ -130,8 +131,9 @@ func TestChannels_Update(t *testing.T) {
 	client := NewHelo("test-token-123", WithBaseURL(server.URL))
 
 	params := &UpdateChannelRequest{
-		Name:         "test-name",
-		DeliveryType: DeliveryTypeLive,
+		Name:            "test-name",
+		DeliveryType:    DeliveryTypeLive,
+		UnsubscribeMode: UnsubscribeModeHelo,
 	}
 	result, err := client.Channels.Update(context.Background(), "550e8400-e29b-41d4-a716-446655440000", params)
 	if err != nil {

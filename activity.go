@@ -11,7 +11,7 @@ type ActivityService struct {
 	client *Client
 }
 
-// ListEvents List activity events
+// ListEvents List events
 func (s *ActivityService) ListEvents(ctx context.Context, params *ActivityListEventsParams) (*PaginatedEventsResponse, error) {
 	out := new(PaginatedEventsResponse)
 	if err := s.client.request(ctx, "GET", "/activity/events", out, withQuery(params.toQuery())); err != nil {

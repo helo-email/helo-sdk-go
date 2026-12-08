@@ -78,6 +78,7 @@ func main() {
 	params := &helo.CreateChannelRequest{
 		Name: "test-name",
 		DeliveryType: helo.DeliveryTypeLive,
+		UnsubscribeMode: helo.UnsubscribeModeHelo,
 	}
 	result, err := client.Channels.Create(ctx, params)
 	if err != nil {
@@ -150,6 +151,7 @@ func main() {
 	params := &helo.UpdateChannelRequest{
 		Name: "test-name",
 		DeliveryType: helo.DeliveryTypeLive,
+		UnsubscribeMode: helo.UnsubscribeModeHelo,
 	}
 	result, err := client.Channels.Update(ctx, "550e8400-e29b-41d4-a716-446655440000", params)
 	if err != nil {

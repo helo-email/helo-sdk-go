@@ -32,6 +32,24 @@ func AllDeliveryTypeValues() []DeliveryType {
 	}
 }
 
+// UnsubscribeMode is a string-based enum.
+type UnsubscribeMode string
+
+const (
+	UnsubscribeModeHelo      UnsubscribeMode = "helo"
+	UnsubscribeModeDelegated UnsubscribeMode = "delegated"
+	UnsubscribeModeExternal  UnsubscribeMode = "external"
+)
+
+// AllUnsubscribeModeValues returns all valid UnsubscribeMode values.
+func AllUnsubscribeModeValues() []UnsubscribeMode {
+	return []UnsubscribeMode{
+		UnsubscribeModeHelo,
+		UnsubscribeModeDelegated,
+		UnsubscribeModeExternal,
+	}
+}
+
 // EventType is a string-based enum.
 type EventType string
 
