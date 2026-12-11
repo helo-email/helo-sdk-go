@@ -168,6 +168,24 @@ func AllAttachmentDispositionValues() []AttachmentDisposition {
 	}
 }
 
+// TemplateMode is a string-based enum.
+type TemplateMode string
+
+const (
+	TemplateModeLiquid TemplateMode = "liquid"
+	TemplateModeSimple TemplateMode = "simple"
+	TemplateModeNone   TemplateMode = "none"
+)
+
+// AllTemplateModeValues returns all valid TemplateMode values.
+func AllTemplateModeValues() []TemplateMode {
+	return []TemplateMode{
+		TemplateModeLiquid,
+		TemplateModeSimple,
+		TemplateModeNone,
+	}
+}
+
 // BatchValidationMode is a string-based enum.
 type BatchValidationMode string
 

@@ -133,7 +133,7 @@ func TestSending_SendBroadcast(t *testing.T) {
 
 	params := &SendBroadcastRequest{
 		From:     MailAddress{Email: "test@example.com", Name: "test-name"},
-		Template: SendBroadcastRequestTemplate{Subject: "Hello, {{name}}", Html: "<html><body><h1>Hi {{name}}.</h1><p>This is a broadcast, delivered with <3 by Helo.</p></body></html>", Text: "Hi {{name}}. This is a broadcast, delivered with <3 by Helo.", InlineStyles: Bool(true)},
+		Template: SendBroadcastRequestTemplate{Subject: "Hello, {{name}}", Html: "<html><body><h1>Hi {{name}}.</h1><p>This is a broadcast, delivered with <3 by Helo.</p></body></html>", Text: "Hi {{name}}. This is a broadcast, delivered with <3 by Helo.", InlineStyles: Bool(true), Mode: TemplateModeLiquid},
 		Tags:     []string{"example1", "example2"},
 		Messages: []SendBroadcastRequestMessage{{To: []MailAddress{{Email: "test@example.com", Name: "test-name"}}, Tags: []string{"example1", "example2"}}},
 	}

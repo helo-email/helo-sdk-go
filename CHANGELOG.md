@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.0
+
+- Added `Mode` to `SendMessageRequestTemplate` and `SendBroadcastRequestTemplate`, taking a
+  `helo.TemplateMode`: `TemplateModeLiquid` (the default) renders full Liquid, `TemplateModeSimple`
+  only replaces `{{ key }}` with values from `Data`, and `TemplateModeNone` sends the content as
+  written.
+- **Breaking**: `Headers` and `Metadata` are now `map[string]string` instead of `map[string]any`,
+  matching what the API accepts: it rejects non-string values with a 400. Validation `Errors` are now
+  `map[string][]ValidationError`.
+
 ## 2.1.0
 
 - Added `unsubscribeMode` to channels.

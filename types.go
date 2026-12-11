@@ -48,14 +48,14 @@ type ValidationError struct {
 
 // ErrorResponse Standard error response body.
 type ErrorResponse struct {
-	Type      string         `json:"type,omitempty"`
-	Title     string         `json:"title,omitempty"`
-	Instance  string         `json:"instance,omitempty"`
-	Status    int            `json:"status,omitempty"`
-	Code      string         `json:"code,omitempty"`
-	Detail    string         `json:"detail,omitempty"`
-	RequestID string         `json:"requestId,omitempty"`
-	Errors    map[string]any `json:"errors,omitempty"`
+	Type      string                       `json:"type,omitempty"`
+	Title     string                       `json:"title,omitempty"`
+	Instance  string                       `json:"instance,omitempty"`
+	Status    int                          `json:"status,omitempty"`
+	Code      string                       `json:"code,omitempty"`
+	Detail    string                       `json:"detail,omitempty"`
+	RequestID string                       `json:"requestId,omitempty"`
+	Errors    map[string][]ValidationError `json:"errors,omitempty"`
 }
 
 // PaginationResultOfChannelBasicResponse is a generated schema type.
@@ -86,18 +86,18 @@ type ActivityMailAddress struct {
 
 // ActivityEvent is a generated schema type.
 type ActivityEvent struct {
-	EventID    string         `json:"eventId"`
-	MessageID  string         `json:"messageId"`
-	ChannelID  string         `json:"channelId"`
-	MailType   string         `json:"mailType"`
-	MailSource string         `json:"mailSource,omitempty"`
-	EventType  EventType      `json:"eventType"`
-	Timestamp  time.Time      `json:"timestamp"`
-	Subject    string         `json:"subject"`
-	Recipients []string       `json:"recipients"`
-	Tags       []string       `json:"tags,omitempty"`
-	Metadata   map[string]any `json:"metadata,omitempty"`
-	Details    map[string]any `json:"details,omitempty"`
+	EventID    string            `json:"eventId"`
+	MessageID  string            `json:"messageId"`
+	ChannelID  string            `json:"channelId"`
+	MailType   string            `json:"mailType"`
+	MailSource string            `json:"mailSource,omitempty"`
+	EventType  EventType         `json:"eventType"`
+	Timestamp  time.Time         `json:"timestamp"`
+	Subject    string            `json:"subject"`
+	Recipients []string          `json:"recipients"`
+	Tags       []string          `json:"tags,omitempty"`
+	Metadata   map[string]string `json:"metadata,omitempty"`
+	Details    map[string]any    `json:"details,omitempty"`
 }
 
 // PaginatedEventsResponse is a generated schema type.
@@ -160,8 +160,8 @@ type MessageDetailsResponse struct {
 	Html         string                             `json:"html,omitempty"`
 	Body         string                             `json:"body,omitempty"`
 	Tags         []string                           `json:"tags,omitempty"`
-	Headers      map[string]any                     `json:"headers,omitempty"`
-	Metadata     map[string]any                     `json:"metadata,omitempty"`
+	Headers      map[string]string                  `json:"headers,omitempty"`
+	Metadata     map[string]string                  `json:"metadata,omitempty"`
 	Attachments  []MessageDetailsResponseAttachment `json:"attachments,omitempty"`
 	Tracking     MessageDetailsResponseTracking     `json:"tracking"`
 	Events       []MessageDetailsResponseEvent      `json:"events"`
@@ -254,8 +254,8 @@ type SendBroadcastRequest struct {
 	Tracking    *SendBroadcastRequestTracking `json:"tracking,omitempty"`
 	Attachments []Attachment                  `json:"attachments,omitempty"`
 	Tags        []string                      `json:"tags,omitempty"`
-	Headers     map[string]any                `json:"headers,omitempty"`
-	Metadata    map[string]any                `json:"metadata,omitempty"`
+	Headers     map[string]string             `json:"headers,omitempty"`
+	Metadata    map[string]string             `json:"metadata,omitempty"`
 	Messages    []SendBroadcastRequestMessage `json:"messages"`
 }
 
@@ -279,8 +279,8 @@ type SendMessageRequest struct {
 	Tracking    *SendMessageRequestTracking `json:"tracking,omitempty"`
 	Attachments []Attachment                `json:"attachments,omitempty"`
 	Tags        []string                    `json:"tags,omitempty"`
-	Headers     map[string]any              `json:"headers,omitempty"`
-	Metadata    map[string]any              `json:"metadata,omitempty"`
+	Headers     map[string]string           `json:"headers,omitempty"`
+	Metadata    map[string]string           `json:"metadata,omitempty"`
 }
 
 // SendMessageResponse is a generated schema type.
@@ -288,12 +288,12 @@ type SendMessageRequest struct {
 // It is one of SendMessageAcceptedResponse, SendMessageFailedResponse, so it carries every variant's
 // fields; those the response didn't include are left at their zero values.
 type SendMessageResponse struct {
-	Status       string         `json:"status,omitempty"`
-	MessageID    string         `json:"messageId,omitempty"`
-	Suppressions []string       `json:"suppressions,omitempty"`
-	ErrorCode    string         `json:"errorCode,omitempty"`
-	ErrorMessage string         `json:"errorMessage,omitempty"`
-	Errors       map[string]any `json:"errors,omitempty"`
+	Status       string                       `json:"status,omitempty"`
+	MessageID    string                       `json:"messageId,omitempty"`
+	Suppressions []string                     `json:"suppressions,omitempty"`
+	ErrorCode    string                       `json:"errorCode,omitempty"`
+	ErrorMessage string                       `json:"errorMessage,omitempty"`
+	Errors       map[string][]ValidationError `json:"errors,omitempty"`
 }
 
 // SendMessageAcceptedResponse is a generated schema type.
@@ -305,10 +305,10 @@ type SendMessageAcceptedResponse struct {
 
 // SendMessageFailedResponse is a generated schema type.
 type SendMessageFailedResponse struct {
-	Status       string         `json:"status"`
-	ErrorCode    string         `json:"errorCode"`
-	ErrorMessage string         `json:"errorMessage"`
-	Errors       map[string]any `json:"errors,omitempty"`
+	Status       string                       `json:"status"`
+	ErrorCode    string                       `json:"errorCode"`
+	ErrorMessage string                       `json:"errorMessage"`
+	Errors       map[string][]ValidationError `json:"errors,omitempty"`
 }
 
 // SendMessageBatchRequest is a generated schema type.
@@ -354,8 +354,8 @@ type BroadcastContent struct {
 	Template    *BroadcastContentTemplate    `json:"template,omitempty"`
 	Attachments []BroadcastContentAttachment `json:"attachments,omitempty"`
 	Tags        []string                     `json:"tags,omitempty"`
-	Headers     map[string]any               `json:"headers,omitempty"`
-	Metadata    map[string]any               `json:"metadata,omitempty"`
+	Headers     map[string]string            `json:"headers,omitempty"`
+	Metadata    map[string]string            `json:"metadata,omitempty"`
 }
 
 // BroadcastTracking is a generated schema type.
@@ -636,39 +636,39 @@ type WebhookPayloadCommon struct {
 
 // DeliveryWebhookPayloadCommon Fields common to every delivery webhook payload.
 type DeliveryWebhookPayloadCommon struct {
-	MessageID string         `json:"messageId,omitempty"`
-	ChannelID string         `json:"channelId,omitempty"`
-	MailType  MailType       `json:"mailType,omitempty"`
-	Subject   string         `json:"subject,omitempty"`
-	Tags      []string       `json:"tags,omitempty"`
-	Metadata  map[string]any `json:"metadata,omitempty"`
-	Timestamp time.Time      `json:"timestamp,omitempty"`
+	MessageID string            `json:"messageId,omitempty"`
+	ChannelID string            `json:"channelId,omitempty"`
+	MailType  MailType          `json:"mailType,omitempty"`
+	Subject   string            `json:"subject,omitempty"`
+	Tags      []string          `json:"tags,omitempty"`
+	Metadata  map[string]string `json:"metadata,omitempty"`
+	Timestamp time.Time         `json:"timestamp,omitempty"`
 }
 
 // MessageAcceptedWebhookPayload Payload delivered for the `message-accepted` event.
 type MessageAcceptedWebhookPayload struct {
-	EventType  string         `json:"eventType"`
-	Recipients []string       `json:"recipients"`
-	MessageID  string         `json:"messageId"`
-	ChannelID  string         `json:"channelId"`
-	MailType   MailType       `json:"mailType"`
-	Subject    string         `json:"subject,omitempty"`
-	Tags       []string       `json:"tags,omitempty"`
-	Metadata   map[string]any `json:"metadata,omitempty"`
-	Timestamp  time.Time      `json:"timestamp"`
+	EventType  string            `json:"eventType"`
+	Recipients []string          `json:"recipients"`
+	MessageID  string            `json:"messageId"`
+	ChannelID  string            `json:"channelId"`
+	MailType   MailType          `json:"mailType"`
+	Subject    string            `json:"subject,omitempty"`
+	Tags       []string          `json:"tags,omitempty"`
+	Metadata   map[string]string `json:"metadata,omitempty"`
+	Timestamp  time.Time         `json:"timestamp"`
 }
 
 // MessageProcessedWebhookPayload Payload delivered for the `message-processed` event.
 type MessageProcessedWebhookPayload struct {
-	EventType  string         `json:"eventType"`
-	Recipients []string       `json:"recipients"`
-	MessageID  string         `json:"messageId"`
-	ChannelID  string         `json:"channelId"`
-	MailType   MailType       `json:"mailType"`
-	Subject    string         `json:"subject,omitempty"`
-	Tags       []string       `json:"tags,omitempty"`
-	Metadata   map[string]any `json:"metadata,omitempty"`
-	Timestamp  time.Time      `json:"timestamp"`
+	EventType  string            `json:"eventType"`
+	Recipients []string          `json:"recipients"`
+	MessageID  string            `json:"messageId"`
+	ChannelID  string            `json:"channelId"`
+	MailType   MailType          `json:"mailType"`
+	Subject    string            `json:"subject,omitempty"`
+	Tags       []string          `json:"tags,omitempty"`
+	Metadata   map[string]string `json:"metadata,omitempty"`
+	Timestamp  time.Time         `json:"timestamp"`
 }
 
 // EmailDeliveredWebhookPayload Payload delivered for the `email-delivered` event.
@@ -681,50 +681,50 @@ type EmailDeliveredWebhookPayload struct {
 	MailType  MailType          `json:"mailType"`
 	Subject   string            `json:"subject,omitempty"`
 	Tags      []string          `json:"tags,omitempty"`
-	Metadata  map[string]any    `json:"metadata,omitempty"`
+	Metadata  map[string]string `json:"metadata,omitempty"`
 	Timestamp time.Time         `json:"timestamp"`
 }
 
 // EmailBouncedWebhookPayload Payload delivered for the `email-bounced` event.
 type EmailBouncedWebhookPayload struct {
-	EventType string          `json:"eventType"`
-	Details   *BouncedDetails `json:"details,omitempty"`
-	Recipient string          `json:"recipient"`
-	MessageID string          `json:"messageId"`
-	ChannelID string          `json:"channelId"`
-	MailType  MailType        `json:"mailType"`
-	Subject   string          `json:"subject,omitempty"`
-	Tags      []string        `json:"tags,omitempty"`
-	Metadata  map[string]any  `json:"metadata,omitempty"`
-	Timestamp time.Time       `json:"timestamp"`
+	EventType string            `json:"eventType"`
+	Details   *BouncedDetails   `json:"details,omitempty"`
+	Recipient string            `json:"recipient"`
+	MessageID string            `json:"messageId"`
+	ChannelID string            `json:"channelId"`
+	MailType  MailType          `json:"mailType"`
+	Subject   string            `json:"subject,omitempty"`
+	Tags      []string          `json:"tags,omitempty"`
+	Metadata  map[string]string `json:"metadata,omitempty"`
+	Timestamp time.Time         `json:"timestamp"`
 }
 
 // EmailOpenedWebhookPayload Payload delivered for the `email-opened` event.
 type EmailOpenedWebhookPayload struct {
-	EventType string         `json:"eventType"`
-	Details   *OpenedDetails `json:"details,omitempty"`
-	Recipient string         `json:"recipient"`
-	MessageID string         `json:"messageId"`
-	ChannelID string         `json:"channelId"`
-	MailType  MailType       `json:"mailType"`
-	Subject   string         `json:"subject,omitempty"`
-	Tags      []string       `json:"tags,omitempty"`
-	Metadata  map[string]any `json:"metadata,omitempty"`
-	Timestamp time.Time      `json:"timestamp"`
+	EventType string            `json:"eventType"`
+	Details   *OpenedDetails    `json:"details,omitempty"`
+	Recipient string            `json:"recipient"`
+	MessageID string            `json:"messageId"`
+	ChannelID string            `json:"channelId"`
+	MailType  MailType          `json:"mailType"`
+	Subject   string            `json:"subject,omitempty"`
+	Tags      []string          `json:"tags,omitempty"`
+	Metadata  map[string]string `json:"metadata,omitempty"`
+	Timestamp time.Time         `json:"timestamp"`
 }
 
 // LinkClickedWebhookPayload Payload delivered for the `link-clicked` event.
 type LinkClickedWebhookPayload struct {
-	EventType string          `json:"eventType"`
-	Details   *ClickedDetails `json:"details,omitempty"`
-	Recipient string          `json:"recipient"`
-	MessageID string          `json:"messageId"`
-	ChannelID string          `json:"channelId"`
-	MailType  MailType        `json:"mailType"`
-	Subject   string          `json:"subject,omitempty"`
-	Tags      []string        `json:"tags,omitempty"`
-	Metadata  map[string]any  `json:"metadata,omitempty"`
-	Timestamp time.Time       `json:"timestamp"`
+	EventType string            `json:"eventType"`
+	Details   *ClickedDetails   `json:"details,omitempty"`
+	Recipient string            `json:"recipient"`
+	MessageID string            `json:"messageId"`
+	ChannelID string            `json:"channelId"`
+	MailType  MailType          `json:"mailType"`
+	Subject   string            `json:"subject,omitempty"`
+	Tags      []string          `json:"tags,omitempty"`
+	Metadata  map[string]string `json:"metadata,omitempty"`
+	Timestamp time.Time         `json:"timestamp"`
 }
 
 // RecipientComplainedWebhookPayload Payload delivered for the `recipient-complained` event.
@@ -737,7 +737,7 @@ type RecipientComplainedWebhookPayload struct {
 	MailType  MailType           `json:"mailType"`
 	Subject   string             `json:"subject,omitempty"`
 	Tags      []string           `json:"tags,omitempty"`
-	Metadata  map[string]any     `json:"metadata,omitempty"`
+	Metadata  map[string]string  `json:"metadata,omitempty"`
 	Timestamp time.Time          `json:"timestamp"`
 }
 
@@ -751,7 +751,7 @@ type RecipientUnsubscribedWebhookPayload struct {
 	MailType  MailType             `json:"mailType"`
 	Subject   string               `json:"subject,omitempty"`
 	Tags      []string             `json:"tags,omitempty"`
-	Metadata  map[string]any       `json:"metadata,omitempty"`
+	Metadata  map[string]string    `json:"metadata,omitempty"`
 	Timestamp time.Time            `json:"timestamp"`
 }
 
@@ -765,7 +765,7 @@ type RecipientResubscribedWebhookPayload struct {
 	MailType  MailType             `json:"mailType"`
 	Subject   string               `json:"subject,omitempty"`
 	Tags      []string             `json:"tags,omitempty"`
-	Metadata  map[string]any       `json:"metadata,omitempty"`
+	Metadata  map[string]string    `json:"metadata,omitempty"`
 	Timestamp time.Time            `json:"timestamp"`
 }
 
@@ -916,6 +916,7 @@ type SendBroadcastRequestTemplate struct {
 	Text         string         `json:"text,omitempty"`
 	InlineStyles *bool          `json:"inlineStyles,omitempty"`
 	Data         map[string]any `json:"data,omitempty"`
+	Mode         TemplateMode   `json:"mode,omitempty"`
 }
 
 // SendBroadcastRequestTracking is an inline schema extracted from its parent type.
@@ -926,13 +927,13 @@ type SendBroadcastRequestTracking struct {
 
 // SendBroadcastRequestMessage is an inline schema extracted from its parent type.
 type SendBroadcastRequestMessage struct {
-	To       []MailAddress  `json:"to"`
-	Cc       []MailAddress  `json:"cc,omitempty"`
-	Bcc      []MailAddress  `json:"bcc,omitempty"`
-	Tags     []string       `json:"tags,omitempty"`
-	Headers  map[string]any `json:"headers,omitempty"`
-	Metadata map[string]any `json:"metadata,omitempty"`
-	Data     map[string]any `json:"data,omitempty"`
+	To       []MailAddress     `json:"to"`
+	Cc       []MailAddress     `json:"cc,omitempty"`
+	Bcc      []MailAddress     `json:"bcc,omitempty"`
+	Tags     []string          `json:"tags,omitempty"`
+	Headers  map[string]string `json:"headers,omitempty"`
+	Metadata map[string]string `json:"metadata,omitempty"`
+	Data     map[string]any    `json:"data,omitempty"`
 }
 
 // SendMessageRequestTemplate is an inline schema extracted from its parent type.
@@ -943,6 +944,7 @@ type SendMessageRequestTemplate struct {
 	Text         string         `json:"text,omitempty"`
 	InlineStyles *bool          `json:"inlineStyles,omitempty"`
 	Data         map[string]any `json:"data,omitempty"`
+	Mode         TemplateMode   `json:"mode,omitempty"`
 }
 
 // SendMessageRequestTracking is an inline schema extracted from its parent type.
